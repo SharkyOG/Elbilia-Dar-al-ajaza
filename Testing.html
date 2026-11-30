@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elbilia Scolaire Lissasfa × Dar Al Ajaza — Charity Initiative</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- EmailJS SDK for Sending Requests to sharkybradford@gmail.com -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Fraunces"', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FAF8F5',
+              100: '#F3EFEA',
+              200: '#E7E0D6',
+            },
+            emeraldDeep: {
+              800: '#0F4C3A',
+              900: '#0A3629',
+              950: '#06241B',
+            },
+            goldWarm: {
+              500: '#D97706',
+              600: '#B45309',
+            },
+            charcoal: '#1C1917',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      overflow-x: hidden;
+    }
+
+    /* Subtle 3D Podium Elevation */
+    .podium-block-1 {
+      background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
+      box-shadow: 0 20px 35px -10px rgba(217, 119, 6, 0.35);
+    }
+    .podium-block-2 {
+      background: linear-gradient(180deg, #E2E8F0 0%, #CBD5E1 100%);
+      box-shadow: 0 16px 30px -10px rgba(100, 116, 139, 0.25);
+    }
+    .podium-block-3 {
+      background: linear-gradient(180deg, #E7B089 0%, #C27849 100%);
+      box-shadow: 0 16px 30px -10px rgba(180, 83, 9, 0.25);
+    }
+
+    /* Modal & Toast Transitions */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emeraldDeep-800 selection:text-white">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- School Brand -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emeraldDeep-800 text-white flex items-center justify-center shadow-sm group-hover:bg-emeraldDeep-900 transition-colors">
+          <i data-lucide="heart-handshake" class="w-5 h-5 text-amber-400"></i>
+        </div>
+        <div>
+          <span class="font-serif font-bold text-base sm:text-lg text-charcoal block leading-tight">Elbilia Scolaire Lissasfa</span>
+          <span class="text-[11px] sm:text-xs font-semibold text-goldWarm-600 tracking-wide uppercase">× Dar Al Ajaza</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
+        <a href="#donate-section" class="hover:text-emeraldDeep-800 transition-colors">Donate & Request Code</a>
+        <a href="#podium-section" class="hover:text-emeraldDeep-800 transition-colors flex items-center gap-1.5">
+          <i id="nav-lock-icon" data-lucide="lock" class="w-3.5 h-3.5 text-goldWarm-500"></i>
+          <span>Donors Podium</span>
+        </a>
+        <a href="#visit-section" class="hover:text-emeraldDeep-800 transition-colors">Dar Al Ajaza Visit</a>
+      </nav>
+
+      <!-- Header Auth Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="header-logged-out" class="flex items-center gap-2">
+          <a href="#donate-section" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-goldWarm-600 font-bold text-xs sm:text-sm transition-colors">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Help Now</span>
+          </a>
+          <a href="#podium-section" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emeraldDeep-800 hover:bg-emeraldDeep-900 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all">
+            <i data-lucide="key-round" class="w-4 h-4 text-amber-400"></i>
+            <span>Log In</span>
+          </a>
+        </div>
+
+        <div id="header-logged-in" class="hidden items-center gap-2 sm:gap-3">
+          <div id="header-session-badge" class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emeraldDeep-900 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span id="header-session-name">Contributor</span>
+          </div>
+          <button type="button" onclick="logout()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-200/70 hover:bg-stone-300/80 text-charcoal font-semibold text-xs sm:text-sm transition-colors">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Log Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldDeep-800/10 text-emeraldDeep-800 text-xs font-bold tracking-wide">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-goldWarm-500"></i>
+          <span>Elbilia Scolaire Lissasfa • Community Initiative</span>
+        </div>
+
+        <h1 class="font-serif font-extrabold text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.1] tracking-tight">
+          Together for <span class="text-emeraldDeep-800">Dar Al Ajaza</span>
+        </h1>
+
+        <p class="text-stone-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Students, parents, and staff of <strong class="text-charcoal font-semibold">Elbilia Scolaire Lissasfa</strong> are uniting to collect financial donations, warm clothes, food baskets, and medical kits for the elderly residents of <strong class="text-charcoal font-semibold">Dar Al Ajaza</strong>.
+        </p>
+
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-2xl bg-white/70 border border-cream-200 rounded-2xl p-4">
+          <i data-lucide="award" class="w-4 h-4 text-goldWarm-500 inline mr-1.5 -mt-0.5"></i>
+          Every contributor receives a personal <strong>Username & Access Code</strong> once approved by the coordinator to unlock the live Donors Podium. Our <strong>Top 3 Donors</strong> will accompany the school delegation to Dar Al Ajaza to hand-deliver the donations!
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#donate-section" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emeraldDeep-800 hover:bg-emeraldDeep-900 text-white font-bold text-sm sm:text-base shadow-lg shadow-emeraldDeep-900/15 transition-all">
+            <i data-lucide="heart" class="w-4 h-4 text-amber-400"></i>
+            <span>Contribute & Request Code</span>
+          </a>
+          <a href="#podium-section" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white hover:bg-cream-100 text-charcoal border border-cream-200 font-bold text-sm sm:text-base shadow-sm transition-all">
+            <i data-lucide="trophy" class="w-4 h-4 text-goldWarm-500"></i>
+            <span>View Donors Podium</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Live Campaign Progress Card (Clean 0 MAD Start) -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-xl shadow-stone-900/5 space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Live Campaign Progress</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emeraldDeep-800 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Active Drive
+            </span>
+          </div>
+
+          <!-- Total MAD & Contributors -->
+          <div class="flex items-end justify-between gap-4 border-b border-cream-200 pb-5">
+            <div>
+              <p class="text-xs font-semibold text-stone-500 mb-1">Total Raised (Approved)</p>
+              <p id="hero-total-mad" class="font-serif font-extrabold text-3xl sm:text-4xl text-emeraldDeep-800">0 MAD</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-semibold text-stone-500 mb-1">Active Contributors</p>
+              <p id="hero-total-donors" class="font-serif font-extrabold text-2xl sm:text-3xl text-charcoal">0</p>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-stone-500">Campaign Goal: 10,000 MAD</span>
+              <span id="hero-progress-pct" class="text-emeraldDeep-800">0%</span>
+            </div>
+            <div class="w-full h-3 bg-cream-100 rounded-full overflow-hidden p-0.5 border border-cream-200/60">
+              <div id="hero-progress-bar" class="h-full bg-gradient-to-r from-emeraldDeep-800 to-goldWarm-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- 4 Category Counters (All Starting at 0) -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200/80 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-goldWarm-600 flex items-center justify-center shrink-0">
+                <i data-lucide="banknote" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p id="stat-money-mad" class="font-bold text-sm text-charcoal">0 MAD</p>
+                <p class="text-[11px] font-medium text-stone-500">Financial Aid</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200/80 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emeraldDeep-800/10 text-emeraldDeep-800 flex items-center justify-center shrink-0">
+                <i data-lucide="shirt" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p id="stat-clothes-qty" class="font-bold text-sm text-charcoal">0</p>
+                <p class="text-[11px] font-medium text-stone-500">Warm Clothes</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200/80 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-goldWarm-600 flex items-center justify-center shrink-0">
+                <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p id="stat-food-qty" class="font-bold text-sm text-charcoal">0</p>
+                <p class="text-[11px] font-medium text-stone-500">Food Baskets</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200/80 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emeraldDeep-800/10 text-emeraldDeep-800 flex items-center justify-center shrink-0">
+                <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p id="stat-medical-qty" class="font-bold text-sm text-charcoal">0</p>
+                <p class="text-[11px] font-medium text-stone-500">Medical Kits</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Help & Request Your Access Code -->
+  <section id="donate-section" class="py-14 sm:py-20 px-4 sm:px-6 bg-white border-y border-cream-200">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-goldWarm-600 text-xs font-bold uppercase tracking-wider">
+          Step 1 • Make a Contribution Request
+        </span>
+        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-charcoal">
+          Help & Request Your Access Code
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base">
+          Submit your donation request below. It will be sent directly to <strong class="text-charcoal">sharkybradford@gmail.com</strong> for verification and approval so your <strong>Username</strong> and <strong>Access Code</strong> can unlock the live Top Donors Podium.
+        </p>
+      </div>
+
+      <!-- Donation Form Card -->
+      <div class="bg-cream-50 rounded-3xl p-6 sm:p-10 border border-cream-200 shadow-sm">
+        <form id="donation-form" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Full Name -->
+            <div>
+              <label for="donor-fullname" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">Full Name *</label>
+              <input type="text" id="donor-fullname" required placeholder="e.g., Yasmine Benali"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-200 focus:border-emeraldDeep-800 focus:ring-2 focus:ring-emeraldDeep-800/15 outline-none text-sm font-medium" />
+            </div>
+
+            <!-- Donor Email -->
+            <div>
+              <label for="donor-email" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">Your Email *</label>
+              <input type="email" id="donor-email" required placeholder="e.g., yasmine@email.com"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-200 focus:border-emeraldDeep-800 focus:ring-2 focus:ring-emeraldDeep-800/15 outline-none text-sm font-medium" />
+            </div>
+
+            <!-- Role / Class -->
+            <div>
+              <label for="donor-role" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">Role / Class *</label>
+              <select id="donor-role"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-200 focus:border-emeraldDeep-800 focus:ring-2 focus:ring-emeraldDeep-800/15 outline-none text-sm font-medium">
+                <option value="Student - 2ème Bac">Student - 2ème Bac</option>
+                <option value="Student - 1ère Bac">Student - 1ère Bac</option>
+                <option value="Student - Tronc Commun">Student - Tronc Commun</option>
+                <option value="Student - Collège">Student - Collège</option>
+                <option value="Parent">Parent</option>
+                <option value="Teacher / Staff">Teacher / Staff</option>
+                <option value="Friend / Supporter">Friend / Supporter</option>
+              </select>
+            </div>
+
+            <!-- Chosen Username -->
+            <div>
+              <label for="donor-username" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">Chosen Username *</label>
+              <input type="text" id="donor-username" required placeholder="e.g., yasmine.b"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-200 focus:border-emeraldDeep-800 focus:ring-2 focus:ring-emeraldDeep-800/15 outline-none text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+            <!-- Contribution Type -->
+            <div>
+              <label for="donation-type" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">Contribution Type *</label>
+              <select id="donation-type" onchange="handleDonationTypeChange()"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-200 focus:border-emeraldDeep-800 focus:ring-2 focus:ring-emeraldDeep-800/15 outline-none text-sm font-medium">
+                <option value="Financial Donation">Financial Donation (MAD)</option>
+                <option value="Warm Clothes">Warm Clothes (100 MAD / item eq.)</option>
+                <option value="Food Baskets">Food Baskets (150 MAD / basket eq.)</option>
+                <option value="Medical & Hygiene Kits">Medical & Hygiene Kits (120 MAD / kit eq.)</option>
+              </select>
+              <p id="donation-rate-hint" class="text-xs text-stone-500 mt-2">
+                Direct monetary support for Dar Al Ajaza residents.
+              </p>
+            </div>
+
+            <!-- Amount / Quantity + Quick Presets -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="donation-amount" id="donation-amount-label" class="block text-xs font-bold uppercase tracking-wider text-stone-600">Amount (MAD) *</label>
+                <span id="computed-mad-preview" class="text-xs font-bold text-emeraldDeep-800">Value: 100 MAD</span>
+              </div>
+              <input type="number" id="donation-amount" min="1" value="100" required oninput="updateMadPreview()"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-200 focus:border-emeraldDeep-800 focus:ring-2 focus:ring-emeraldDeep-800/15 outline-none text-sm font-bold text-charcoal" />
+
+              <!-- Quick Preset Buttons (Shown for Financial Donation) -->
+              <div id="mad-preset-buttons" class="flex flex-wrap gap-2 mt-2.5">
+                <button type="button" onclick="setPresetAmount(50)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emeraldDeep-800 hover:text-white border border-cream-200 text-xs font-bold text-stone-700 transition-colors">50 MAD</button>
+                <button type="button" onclick="setPresetAmount(100)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emeraldDeep-800 hover:text-white border border-cream-200 text-xs font-bold text-stone-700 transition-colors">100 MAD</button>
+                <button type="button" onclick="setPresetAmount(200)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emeraldDeep-800 hover:text-white border border-cream-200 text-xs font-bold text-stone-700 transition-colors">200 MAD</button>
+                <button type="button" onclick="setPresetAmount(500)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emeraldDeep-800 hover:text-white border border-cream-200 text-xs font-bold text-stone-700 transition-colors">500 MAD</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" id="submit-request-btn"
+              class="w-full py-4 px-6 rounded-2xl bg-emeraldDeep-800 hover:bg-emeraldDeep-900 text-white font-bold text-base shadow-lg shadow-emeraldDeep-900/15 flex items-center justify-center gap-2.5 transition-all">
+              <i data-lucide="send" class="w-5 h-5 text-amber-400"></i>
+              <span>Send Request for Approval</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Login-Gated Top Donors Podium & Leaderboard -->
+  <section id="podium-section" class="py-16 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- LOCKED STATE (Default) -->
+      <div id="podium-locked-view" class="relative rounded-3xl overflow-hidden border border-cream-200 bg-white shadow-xl shadow-stone-900/5 p-6 sm:p-12">
+        <!-- Blurred Preview Backdrop -->
+        <div aria-hidden="true" class="pointer-events-none select-none opacity-25 blur-[4px] mb-8">
+          <div class="flex items-end justify-center gap-4 sm:gap-8 h-48 max-w-lg mx-auto">
+            <div class="w-28 h-28 rounded-t-2xl bg-slate-300 flex flex-col items-center justify-center">
+              <span class="font-serif font-bold text-xl">#2</span>
+            </div>
+            <div class="w-32 h-40 rounded-t-2xl bg-amber-400 flex flex-col items-center justify-center">
+              <span class="font-serif font-bold text-2xl">#1</span>
+            </div>
+            <div class="w-28 h-24 rounded-t-2xl bg-amber-700/60 flex flex-col items-center justify-center">
+              <span class="font-serif font-bold text-xl">#3</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centered Clean Single Login Card -->
+        <div class="relative z-10 max-w-md mx-auto -mt-36 sm:-mt-40 bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-2xl space-y-6">
+          <div class="text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-emeraldDeep-800 text-amber-400 flex items-center justify-center mx-auto shadow-md">
+              <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <h2 class="font-serif font-extrabold text-2xl sm:text-3xl text-charcoal">
+              Donors Podium Access
+            </h2>
+            <p class="text-stone-600 text-xs sm:text-sm">
+              Enter your approved <strong>Username</strong> and <strong>Access Code / Mot de passe</strong> to view the Top Donors Podium and see who is joining the Dar Al Ajaza visit.
+            </p>
+          </div>
+
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label for="login-username" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Username</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400">
+                  <i data-lucide="user" class="w-4 h-4"></i>
+                </span>
+                <input type="text" id="login-username" required placeholder="Enter your username"
+                  class="w-full pl-10 pr-4 py-3 rounded-2xl bg-cream-50 border border-cream-200 focus:border-emeraldDeep-800 focus:ring-2 focus:ring-emeraldDeep-800/15 outline-none text-sm font-semibold" />
+              </div>
+            </div>
+
+            <div>
+              <label for="login-code" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Access Code / Mot de passe</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400">
+                  <i data-lucide="key-round" class="w-4 h-4"></i>
+                </span>
+                <input type="password" id="login-code" required placeholder="ELB-2026-XXXX"
+                  class="w-full pl-10 pr-11 py-3 rounded-2xl bg-cream-50 border border-cream-200 focus:border-emeraldDeep-800 focus:ring-2 focus:ring-emeraldDeep-800/15 outline-none text-sm font-mono font-bold" />
+                <button type="button" onclick="toggleLoginPassword()" aria-label="Show or hide password"
+                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-stone-400 hover:text-charcoal">
+                  <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+              <span id="login-error-text">Invalid Username or Access Code, or your request is still awaiting approval.</span>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 px-6 rounded-2xl bg-emeraldDeep-800 hover:bg-emeraldDeep-900 text-white font-bold text-sm sm:text-base shadow-lg shadow-emeraldDeep-900/15 flex items-center justify-center gap-2 transition-all">
+              <i data-lucide="unlock" class="w-4 h-4 text-amber-400"></i>
+              <span>Unlock Top Donors Podium</span>
+            </button>
+          </form>
+
+          <p class="text-center text-xs text-stone-500">
+            Don't have a code yet? <a href="#donate-section" class="text-emeraldDeep-800 font-bold hover:underline">Submit a contribution request above</a>.
+          </p>
+        </div>
+      </div>
+
+      <!-- UNLOCKED STATE -->
+      <div id="podium-unlocked-view" class="hidden space-y-10">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emeraldDeep-800 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="trophy" class="w-3.5 h-3.5 text-goldWarm-500"></i>
+              <span>Live Solidarity Ranking</span>
+            </span>
+            <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-charcoal mt-2">
+              Top Donors Podium
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base mt-1">
+              Our Top 3 contributors earn a spot to join the <strong class="text-charcoal">Elbilia Scolaire Lissasfa</strong> delegation visit to Dar Al Ajaza.
+            </p>
+          </div>
+
+          <div id="donor-rank-pill" class="hidden bg-white border border-cream-200 rounded-2xl px-4 py-3 shadow-sm">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Your Current Standing</p>
+            <p id="donor-rank-summary" class="text-sm font-extrabold text-emeraldDeep-800 mt-0.5">Rank #1 • 0 MAD</p>
+          </div>
+        </div>
+
+        <!-- 3D Top Donors Podium (Rank #2 Left, Rank #1 Center, Rank #3 Right) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-cream-200 shadow-sm">
+          <div id="podium-stage" class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-5 items-end pt-4">
+            <!-- Dynamically populated by renderPodium() -->
+          </div>
+        </div>
+
+        <!-- Compact Owner Toolbar (Visible ONLY when logged in as 'sharky') -->
+        <div id="owner-toolbar" class="hidden bg-emeraldDeep-950 text-white rounded-3xl p-5 sm:p-6 border border-amber-400/50 shadow-lg space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-400 text-emeraldDeep-950 flex items-center justify-center font-bold">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-white">Owner Toolbar <span class="text-amber-400 text-sm font-sans font-semibold">(sharky • sharkybradford@gmail.com)</span></h3>
+                <p class="text-xs text-emerald-200/80">Accept or refuse incoming donor requests, record manual donations, edit amounts, or reset campaign data.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openResetModal()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-sm self-start sm:self-auto transition-colors">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Reset All to 0 MAD</span>
+            </button>
+          </div>
+
+          <!-- Pending Approval Requests Inbox -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="inbox" class="w-4 h-4 text-amber-400"></i>
+                <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300">Pending Contribution Requests</h4>
+              </div>
+              <span id="pending-requests-badge" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emeraldDeep-950 text-xs font-extrabold">0 Pending</span>
+            </div>
+            <div id="pending-requests-list" class="space-y-2.5">
+              <!-- Dynamically rendered pending requests -->
+            </div>
+          </div>
+
+          <!-- Compact Inline Manual Donation Entry -->
+          <form id="owner-manual-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-emerald-200 mb-1">Donor Name *</label>
+              <input type="text" id="owner-donor-name" required placeholder="e.g., Karim Tazi"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 focus:border-amber-400 outline-none text-xs sm:text-sm text-white placeholder-emerald-200/50" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-emerald-200 mb-1">Role / Class</label>
+              <input type="text" id="owner-donor-role" value="Student - 2ème Bac" required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 focus:border-amber-400 outline-none text-xs sm:text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-emerald-200 mb-1">Contribution Type</label>
+              <select id="owner-donation-type"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep-900 border border-white/15 focus:border-amber-400 outline-none text-xs sm:text-sm text-white">
+                <option value="Financial Donation">Financial Donation</option>
+                <option value="Warm Clothes">Warm Clothes</option>
+                <option value="Food Baskets">Food Baskets</option>
+                <option value="Medical & Hygiene Kits">Medical & Hygiene Kits</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-emerald-200 mb-1">Total Value (MAD) *</label>
+              <input type="number" id="owner-donation-mad" min="10" step="10" required placeholder="e.g., 300"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 focus:border-amber-400 outline-none text-xs sm:text-sm font-bold text-amber-300 placeholder-emerald-200/50" />
+            </div>
+            <div>
+              <button type="submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-emeraldDeep-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Add Donation</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Inline "Add Another Contribution" Quick Card (Visible for Logged-In Donors) -->
+        <div id="donor-boost-card" class="hidden bg-cream-100/80 border border-cream-200 rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-serif font-bold text-lg text-charcoal">Want to Climb into the Top 3?</h3>
+            <p class="text-xs sm:text-sm text-stone-600">Submit an additional contribution request to <strong class="text-charcoal">sharkybradford@gmail.com</strong> to increase your rank once approved.</p>
+          </div>
+          <form id="donor-boost-form" class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+            <select id="boost-type" class="px-3.5 py-2.5 rounded-xl bg-white border border-cream-200 text-xs sm:text-sm font-semibold outline-none">
+              <option value="Financial Donation">+ Financial (MAD)</option>
+              <option value="Warm Clothes">+ Warm Clothes (100 MAD/ea)</option>
+              <option value="Food Baskets">+ Food Basket (150 MAD/ea)</option>
+              <option value="Medical & Hygiene Kits">+ Medical Kit (120 MAD/ea)</option>
+            </select>
+            <input type="number" id="boost-qty" min="1" value="100" required placeholder="Amount / Qty"
+              class="w-28 px-3.5 py-2.5 rounded-xl bg-white border border-cream-200 text-xs sm:text-sm font-bold outline-none" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep-800 hover:bg-emeraldDeep-900 text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-colors">
+              Request Boost
+            </button>
+          </form>
+        </div>
+
+        <!-- Full Ranked Leaderboard Table -->
+        <div class="bg-white rounded-3xl border border-cream-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-5 border-b border-cream-200 flex items-center justify-between">
+            <h3 class="font-serif font-bold text-xl text-charcoal">All Contributors Leaderboard</h3>
+            <span id="leaderboard-count" class="text-xs font-bold px-3 py-1 rounded-full bg-cream-100 text-stone-600">0 Approved Donors</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-cream-50/80 border-b border-cream-200 text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  <th class="py-3.5 px-5">Rank</th>
+                  <th class="py-3.5 px-5">Contributor</th>
+                  <th class="py-3.5 px-5">Contribution Details</th>
+                  <th class="py-3.5 px-5 text-right">Total Value</th>
+                  <th id="owner-table-col" class="hidden py-3.5 px-5 text-right">Owner Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-tbody" class="divide-y divide-cream-200 text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Dar Al Ajaza Delegation Visit -->
+  <section id="visit-section" class="py-16 sm:py-20 px-4 sm:px-6 bg-emeraldDeep-900 text-white">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
+          <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
+          <span>Official School Delegation</span>
+        </span>
+        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl leading-tight">
+          Visiting Dar Al Ajaza Together
+        </h2>
+        <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed">
+          At the close of our solidarity drive, <strong class="text-white">Elbilia Scolaire Lissasfa</strong> will organize a warm community visit to <strong class="text-white">Dar Al Ajaza</strong>. Our <strong class="text-amber-300">Top 3 Donors</strong> will represent the student body and parents to personally hand over the collected funds, warm clothing, food baskets, and medical kits.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+            <p class="text-xs text-emerald-200 uppercase font-bold">Location</p>
+            <p class="font-serif font-bold text-base mt-1">Dar Al Ajaza, Casablanca</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+            <p class="text-xs text-emerald-200 uppercase font-bold">Delegation</p>
+            <p class="font-serif font-bold text-base mt-1">Top 3 Donors + Staff</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+            <p class="text-xs text-emerald-200 uppercase font-bold">Goal</p>
+            <p class="font-serif font-bold text-base mt-1">100% Direct Delivery</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-emeraldDeep-950/80 border border-white/15 rounded-3xl p-6 sm:p-8 space-y-4">
+          <h3 class="font-serif font-bold text-xl text-amber-300">How Approval Works</h3>
+          <ol class="space-y-3 text-sm text-emerald-100">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-400 text-emeraldDeep-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Fill out the contribution form with your details and chosen username.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-400 text-emeraldDeep-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Your request is sent directly to <strong>sharkybradford@gmail.com</strong> for verification.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-400 text-emeraldDeep-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Once accepted, your personal <strong>Access Code</strong> activates so you can unlock the live Podium!</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 sm:px-6 bg-cream-100 border-t border-cream-200 text-center text-xs text-stone-500">
+    <p class="font-semibold text-charcoal">Elbilia Scolaire Lissasfa × Dar Al Ajaza — Solidarity Initiative</p>
+    <p class="mt-1">Coordinator Contact & Request Approvals: <a href="mailto:sharkybradford@gmail.com" class="text-emeraldDeep-800 font-bold hover:underline">sharkybradford@gmail.com</a></p>
+  </footer>
+
+  <!-- MODAL: Request Submitted Confirmation -->
+  <div id="request-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-cream-200 shadow-2xl animate-pop-in space-y-5">
+      <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-goldWarm-600 flex items-center justify-center mx-auto">
+        <i data-lucide="mail-check" class="w-6 h-6"></i>
+      </div>
+      <div class="text-center space-y-2">
+        <h3 class="font-serif font-extrabold text-2xl text-charcoal">Request Sent for Approval!</h3>
+        <p class="text-xs sm:text-sm text-stone-600">
+          Your contribution request has been forwarded to <strong class="text-charcoal">sharkybradford@gmail.com</strong>. Save your credentials below—they will unlock the podium as soon as your request is accepted.
+        </p>
+      </div>
+
+      <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200 space-y-2.5 text-sm">
+        <div class="flex justify-between">
+          <span class="text-stone-500 font-medium">Status:</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-goldWarm-600 text-xs font-extrabold">Pending Approval</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-stone-500 font-medium">Username:</span>
+          <span id="modal-username" class="font-bold text-charcoal">username</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-stone-500 font-medium">Assigned Access Code:</span>
+          <span id="modal-code" class="font-mono font-extrabold text-emeraldDeep-800">ELB-2026-0000</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-stone-500 font-medium">Requested Value:</span>
+          <span id="modal-value" class="font-bold text-charcoal">100 MAD</span>
+        </div>
+      </div>
+
+      <div id="mailto-fallback-box" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emeraldDeep-900 space-y-2">
+        <p class="font-semibold">Click below to dispatch the email directly via your mail app to <strong>sharkybradford@gmail.com</strong>:</p>
+        <a id="mailto-fallback-link" href="#" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldDeep-800 text-white font-bold hover:bg-emeraldDeep-900 transition-colors">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span>Open Email to sharkybradford@gmail.com</span>
+        </a>
+      </div>
+
+      <button type="button" onclick="closeRequestModal()" class="w-full py-3 rounded-2xl bg-emeraldDeep-800 hover:bg-emeraldDeep-900 text-white font-bold text-sm transition-colors">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: Inline Edit Donor Value (Replaces window.prompt) -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-cream-200 shadow-2xl animate-pop-in space-y-4">
+      <div class="w-11 h-11 rounded-2xl bg-amber-100 text-goldWarm-600 flex items-center justify-center mx-auto">
+        <i data-lucide="pencil" class="w-5 h-5"></i>
+      </div>
+      <div class="text-center space-y-1">
+        <h3 class="font-serif font-extrabold text-xl text-charcoal">Edit Donor Value</h3>
+        <p id="edit-modal-subtitle" class="text-xs text-stone-600">Update total MAD value for contributor</p>
+      </div>
+      <form id="edit-donor-form" class="space-y-4">
+        <input type="hidden" id="edit-donor-id" />
+        <div>
+          <label for="edit-donor-mad-input" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Total Value (MAD)</label>
+          <input type="number" id="edit-donor-mad-input" min="0" step="10" required
+            class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-cream-200 focus:border-emeraldDeep-800 focus:ring-2 focus:ring-emeraldDeep-800/15 outline-none text-sm font-extrabold text-charcoal" />
+        </div>
+        <div class="flex gap-2.5">
+          <button type="button" onclick="closeEditModal()" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-charcoal font-bold text-xs">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emeraldDeep-800 hover:bg-emeraldDeep-900 text-white font-bold text-xs">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Owner Reset Confirmation -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-cream-200 shadow-2xl animate-pop-in space-y-4">
+      <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+      </div>
+      <div class="text-center space-y-1.5">
+        <h3 class="font-serif font-extrabold text-xl text-charcoal">Reset Campaign to 0 MAD?</h3>
+        <p class="text-xs text-stone-600">This will clear all approved donors and pending requests back to 0 MAD.</p>
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-charcoal font-bold text-xs">Cancel</button>
+        <button type="button" onclick="confirmResetAll()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-emeraldDeep-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-pop-in">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & EMAILJS SETUP (Sends Requests to sharkybradford@gmail.com)
+    // =========================================================================
+    const OWNER_EMAIL = 'sharkybradford@gmail.com';
+    const OWNER_USERNAME = 'sharky';
+    const OWNER_PASSWORD = 'ELB-2026-OWNER'; // Owner login code for 'sharky'
+
+    // Optional: Add your free EmailJS keys (https://www.emailjs.com/) for silent background sending.
+    // If left blank, the form automatically prepares a ready-to-send email to sharkybradford@gmail.com
+    // AND queues the request in the Owner Toolbar!
+    const EMAILJS_PUBLIC_KEY = '';   // e.g., 'user_xxxxxxxxxxxxx'
+    const EMAILJS_SERVICE_ID = '';   // e.g., 'service_xxxxxxx'
+    const EMAILJS_TEMPLATE_ID = '';  // e.g., 'template_xxxxxxx'
+
+    if (EMAILJS_PUBLIC_KEY && typeof emailjs !== 'undefined') {
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+    }
+
+    const STORAGE_KEY_DONORS = 'elbilia_approved_donors_v2';
+    const STORAGE_KEY_PENDING = 'elbilia_pending_requests_v2';
+    const STORAGE_KEY_SESSION = 'elbilia_active_session_v2';
+
+    const RATES = {
+      'Financial Donation': { rate: 1, unit: 'MAD', hint: 'Direct monetary support for Dar Al Ajaza residents.' },
+      'Warm Clothes': { rate: 100, unit: 'items', hint: 'Each warm clothing item counts as 100 MAD equivalent.' },
+      'Food Baskets': { rate: 150, unit: 'baskets', hint: 'Each essential food basket counts as 150 MAD equivalent.' },
+      'Medical & Hygiene Kits': { rate: 120, unit: 'kits', hint: 'Each medical & hygiene kit counts as 120 MAD equivalent.' }
+    };
+
+    // =========================================================================
+    // 2. STATE HELPERS
+    // =========================================================================
+    function getApprovedDonors() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_DONORS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveApprovedDonors(donors) {
+      localStorage.setItem(STORAGE_KEY_DONORS, JSON.stringify(donors));
+    }
+
+    function getPendingRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_PENDING)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function savePendingRequests(requests) {
+      localStorage.setItem(STORAGE_KEY_PENDING, JSON.stringify(requests));
+    }
+
+    function getSession() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION));
+      } catch {
+        return null;
+      }
+    }
+
+    function setSession(sessionObj) {
+      if (sessionObj) {
+        localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sessionObj));
+      } else {
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+      }
+    }
+
+    function generateAccessCode() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `ELB-2026-${rand}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    // =========================================================================
+    // 3. URL QUERY ACTION HANDLER (Approve / Refuse from Email Links)
+    // =========================================================================
+    function handleUrlApprovalParams() {
+      const params = new URLSearchParams(window.location.search);
+      const action = params.get('action');
+      const reqId = params.get('reqId');
+      if (!action || !reqId) return;
+
+      // Auto-authenticate owner if clicking direct approval link from sharkybradford@gmail.com
+      setSession({ username: OWNER_USERNAME, isOwner: true });
+
+      if (action === 'approve') {
+        approveRequest(reqId);
+      } else if (action === 'refuse') {
+        refuseRequest(reqId);
+      }
+
+      // Clean URL
+      window.history.replaceState({}, document.title, window.location.pathname + '#podium-section');
+    }
+
+    // =========================================================================
+    // 4. CONTRIBUTION FORM & EMAIL DISPATCH TO sharkybradford@gmail.com
+    // =========================================================================
+    function handleDonationTypeChange() {
+      const type = document.getElementById('donation-type').value;
+      const info = RATES[type];
+      const label = document.getElementById('donation-amount-label');
+      const hint = document.getElementById('donation-rate-hint');
+      const presets = document.getElementById('mad-preset-buttons');
+      const input = document.getElementById('donation-amount');
+
+      hint.textContent = info.hint;
+      if (type === 'Financial Donation') {
+        label.textContent = 'Amount (MAD) *';
+        presets.classList.remove('hidden');
+        input.value = 100;
+      } else {
+        label.textContent = `Quantity (${info.unit}) *`;
+        presets.classList.add('hidden');
+        input.value = 1;
+      }
+      updateMadPreview();
+    }
+
+    function setPresetAmount(val) {
+      document.getElementById('donation-amount').value = val;
+      updateMadPreview();
+    }
+
+    function updateMadPreview() {
+      const type = document.getElementById('donation-type').value;
+      const qty = Math.max(0, Number(document.getElementById('donation-amount').value) || 0);
+      const madValue = qty * RATES[type].rate;
+      document.getElementById('computed-mad-preview').textContent = `Value: ${madValue.toLocaleString()} MAD`;
+    }
+
+    async function sendRequestEmailToOwner(req) {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const approveUrl = `${baseUrl}?action=approve&reqId=${encodeURIComponent(req.id)}`;
+      const refuseUrl = `${baseUrl}?action=refuse&reqId=${encodeURIComponent(req.id)}`;
+
+      const subject = `[Dar Al Ajaza Request] ${req.fullName} (${req.madValue} MAD)`;
+      const bodyText =
+`New Contribution Request — Elbilia Scolaire Lissasfa × Dar Al Ajaza
+
+Full Name: ${req.fullName}
+Donor Email: ${req.email}
+Role / Class: ${req.role}
+Username: ${req.username}
+Assigned Access Code: ${req.code}
+Contribution Type: ${req.type}
+Quantity / Amount: ${req.qty} (${req.madValue} MAD)
+Submitted At: ${new Date(req.createdAt).toLocaleString()}
+
+--- QUICK ACTIONS ---
+Accept Request: ${approveUrl}
+Refuse Request: ${refuseUrl}
+
+Or log in as "sharky" on the website to accept/refuse from your Owner Toolbar.`;
+
+      // If EmailJS credentials are configured, send directly in background
+      if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && typeof emailjs !== 'undefined') {
+        try {
+          await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            to_email: OWNER_EMAIL,
+            subject: subject,
+            donor_name: req.fullName,
+            donor_email: req.email,
+            donor_role: req.role,
+            donor_username: req.username,
+            access_code: req.code,
+            contribution_type: req.type,
+            quantity: req.qty,
+            mad_value: `${req.madValue} MAD`,
+            approve_link: approveUrl,
+            refuse_link: refuseUrl,
+            message: bodyText
+          });
+          return { sentViaApi: true, mailtoHref: '' };
+        } catch (err) {
+          console.error('EmailJS error, falling back to mailto:', err);
+        }
+      }
+
+      // Fallback mailto link pre-addressed to sharkybradford@gmail.com
+      const mailtoHref = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      return { sentViaApi: false, mailtoHref };
+    }
+
+    document.getElementById('donation-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const fullName = document.getElementById('donor-fullname').value.trim();
+      const email = document.getElementById('donor-email').value.trim();
+      const role = document.getElementById('donor-role').value;
+      const username = document.getElementById('donor-username').value.trim().toLowerCase();
+      const type = document.getElementById('donation-type').value;
+      const qty = Math.max(1, Number(document.getElementById('donation-amount').value) || 1);
+      const madValue = qty * RATES[type].rate;
+
+      if (username === OWNER_USERNAME) {
+        showToast('That username is reserved for the coordinator.');
+        return;
+      }
+
+      // Reuse existing access code if user already exists, otherwise generate new one
+      const approved = getApprovedDonors();
+      const pending = getPendingRequests();
+      const existingApproved = approved.find(d => d.username === username);
+      const existingPending = pending.find(r => r.username === username);
+      const assignedCode = existingApproved ? existingApproved.code : (existingPending ? existingPending.code : generateAccessCode());
+
+      const newRequest = {
+        id: 'REQ-' + Date.now(),
+        fullName,
+        email,
+        role,
+        username,
+        code: assignedCode,
+        type,
+        qty,
+        madValue,
+        isBoost: Boolean(existingApproved),
+        createdAt: new Date().toISOString()
+      };
+
+      pending.push(newRequest);
+      savePendingRequests(pending);
+
+      const emailResult = await sendRequestEmailToOwner(newRequest);
+
+      // Show Confirmation Modal
+      document.getElementById('modal-username').textContent = username;
+      document.getElementById('modal-code').textContent = assignedCode;
+      document.getElementById('modal-value').textContent = `${madValue.toLocaleString()} MAD (${type})`;
+
+      const fallbackBox = document.getElementById('mailto-fallback-box');
+      if (!emailResult.sentViaApi) {
+        fallbackBox.classList.remove('hidden');
+        document.getElementById('mailto-fallback-link').href = emailResult.mailtoHref;
+      } else {
+        fallbackBox.classList.add('hidden');
+      }
+
+      document.getElementById('request-modal').classList.remove('hidden');
+      this.reset();
+      handleDonationTypeChange();
+      renderAll();
+    });
+
+    function closeRequestModal() {
+      document.getElementById('request-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 5. OWNER ACCEPT / REFUSE REQUEST LOGIC
+    // =========================================================================
+    function approveRequest(reqId) {
+      const pending = getPendingRequests();
+      const idx = pending.findIndex(r => r.id === reqId);
+      if (idx === -1) {
+        showToast('Request was already processed.');
+        return;
+      }
+
+      const req = pending[idx];
+      pending.splice(idx, 1);
+      savePendingRequests(pending);
+
+      const donors = getApprovedDonors();
+      const existing = donors.find(d => d.username === req.username);
+
+      if (existing) {
+        existing.madValue += req.madValue;
+        existing.contributions.push({ type: req.type, qty: req.qty, madValue: req.madValue });
+      } else {
+        donors.push({
+          id: 'DONOR-' + Date.now(),
+          fullName: req.fullName,
+          email: req.email,
+          role: req.role,
+          username: req.username,
+          code: req.code,
+          madValue: req.madValue,
+          contributions: [{ type: req.type, qty: req.qty, madValue: req.madValue }]
+        });
+      }
+
+      saveApprovedDonors(donors);
+      showToast(`Accepted ${req.fullName}'s request (${req.madValue} MAD)!`);
+      renderAll();
+    }
+
+    function refuseRequest(reqId) {
+      const pending = getPendingRequests();
+      const idx = pending.findIndex(r => r.id === reqId);
+      if (idx === -1) {
+        showToast('Request was already processed.');
+        return;
+      }
+
+      const req = pending[idx];
+      pending.splice(idx, 1);
+      savePendingRequests(pending);
+
+      showToast(`Refused request from ${req.fullName}.`);
+      renderAll();
+    }
+
+    // =========================================================================
+    // 6. AUTHENTICATION & PODIUM UNLOCK
+    // =========================================================================
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim().toLowerCase();
+      const code = document.getElementById('login-code').value.trim();
+      const errorBox = document.getElementById('login-error');
+      const errorText = document.getElementById('login-error-text');
+
+      // Check Owner ('sharky')
+      if (username === OWNER_USERNAME && code === OWNER_PASSWORD) {
+        errorBox.classList.add('hidden');
+        setSession({ username: OWNER_USERNAME, isOwner: true });
+        renderAll();
+        showToast('Welcome back, sharky! Owner controls unlocked.');
+        return;
+      }
+
+      // Check Approved Donors
+      const donors = getApprovedDonors();
+      const matchedDonor = donors.find(d => d.username === username && d.code === code);
+      if (matchedDonor) {
+        errorBox.classList.add('hidden');
+        setSession({ username: matchedDonor.username, isOwner: false });
+        renderAll();
+        showToast(`Welcome, ${matchedDonor.fullName}! Podium unlocked.`);
+        return;
+      }
+
+      // Check if Pending Approval
+      const pending = getPendingRequests();
+      const isPending = pending.find(r => r.username === username && r.code === code);
+      if (isPending) {
+        errorText.textContent = 'Your contribution request is still pending approval from sharkybradford@gmail.com.';
+      } else {
+        errorText.textContent = 'Invalid Username or Access Code. Please check your credentials.';
+      }
+      errorBox.classList.remove('hidden');
+    });
+
+    function logout() {
+      setSession(null);
+      document.getElementById('login-form').reset();
+      renderAll();
+      showToast('Logged out successfully.');
+    }
+
+    function toggleLoginPassword() {
+      const input = document.getElementById('login-code');
+      const icon = document.getElementById('login-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        input.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. LOGGED-IN DONOR BOOST REQUEST & OWNER MANUAL CONTROLS
+    // =========================================================================
+    document.getElementById('donor-boost-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const session = getSession();
+      if (!session || session.isOwner) return;
+
+      const donors = getApprovedDonors();
+      const donor = donors.find(d => d.username === session.username);
+      if (!donor) return;
+
+      const type = document.getElementById('boost-type').value;
+      const qty = Math.max(1, Number(document.getElementById('boost-qty').value) || 1);
+      const madValue = qty * RATES[type].rate;
+
+      const pending = getPendingRequests();
+      const boostReq = {
+        id: 'REQ-' + Date.now(),
+        fullName: donor.fullName,
+        email: donor.email || 'donor@elbilia.ma',
+        role: donor.role,
+        username: donor.username,
+        code: donor.code,
+        type,
+        qty,
+        madValue,
+        isBoost: true,
+        createdAt: new Date().toISOString()
+      };
+
+      pending.push(boostReq);
+      savePendingRequests(pending);
+      await sendRequestEmailToOwner(boostReq);
+
+      showToast(`Boost request (${madValue} MAD) sent to sharkybradford@gmail.com for approval!`);
+      renderAll();
+    });
+
+    document.getElementById('owner-manual-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fullName = document.getElementById('owner-donor-name').value.trim();
+      const role = document.getElementById('owner-donor-role').value.trim();
+      const type = document.getElementById('owner-donation-type').value;
+      const madValue = Math.max(10, Number(document.getElementById('owner-donation-mad').value) || 0);
+
+      const donors = getApprovedDonors();
+      const username = fullName.toLowerCase().replace(/[^a-z0-9]/g, '.') + '.' + Math.floor(10 + Math.random() * 89);
+
+      donors.push({
+        id: 'DONOR-' + Date.now(),
+        fullName,
+        email: OWNER_EMAIL,
+        role,
+        username,
+        code: generateAccessCode(),
+        madValue,
+        contributions: [{ type, qty: 1, madValue }]
+      });
+
+      saveApprovedDonors(donors);
+      this.reset();
+      document.getElementById('owner-donor-role').value = 'Student - 2ème Bac';
+      showToast(`Added ${fullName} (${madValue} MAD) directly to leaderboard.`);
+      renderAll();
+    });
+
+    function openEditModal(donorId) {
+      const donors = getApprovedDonors();
+      const donor = donors.find(d => d.id === donorId);
+      if (!donor) return;
+
+      document.getElementById('edit-donor-id').value = donor.id;
+      document.getElementById('edit-modal-subtitle').textContent = `Update total MAD value for ${donor.fullName}`;
+      document.getElementById('edit-donor-mad-input').value = donor.madValue;
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    document.getElementById('edit-donor-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const donorId = document.getElementById('edit-donor-id').value;
+      const parsed = Math.max(0, Number(document.getElementById('edit-donor-mad-input').value) || 0);
+
+      const donors = getApprovedDonors();
+      const donor = donors.find(d => d.id === donorId);
+      if (!donor) return;
+
+      donor.madValue = parsed;
+      saveApprovedDonors(donors);
+      closeEditModal();
+      showToast(`Updated ${donor.fullName} to ${parsed.toLocaleString()} MAD.`);
+      renderAll();
+    });
+
+    function removeDonor(donorId) {
+      let donors = getApprovedDonors();
+      donors = donors.filter(d => d.id !== donorId);
+      saveApprovedDonors(donors);
+      showToast('Contributor removed.');
+      renderAll();
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetAll() {
+      saveApprovedDonors([]);
+      savePendingRequests([]);
+      closeResetModal();
+      showToast('All campaign totals and requests reset to 0 MAD.');
+      renderAll();
+    }
+
+    // =========================================================================
+    // 8. RENDERING ENGINE
+    // =========================================================================
+    function renderAll() {
+      const donors = getApprovedDonors().sort((a, b) => b.madValue - a.madValue);
+      const pending = getPendingRequests();
+      const session = getSession();
+
+      // 1. Update Hero Stats
+      const totalMad = donors.reduce((sum, d) => sum + d.madValue, 0);
+      const goal = 10000;
+      const pct = Math.min(100, Math.round((totalMad / goal) * 100));
+
+      let financialMad = 0, clothesQty = 0, foodQty = 0, medicalQty = 0;
+      donors.forEach(d => {
+        (d.contributions || []).forEach(c => {
+          if (c.type === 'Financial Donation') financialMad += c.madValue;
+          if (c.type === 'Warm Clothes') clothesQty += c.qty;
+          if (c.type === 'Food Baskets') foodQty += c.qty;
+          if (c.type === 'Medical & Hygiene Kits') medicalQty += c.qty;
+        });
+      });
+
+      document.getElementById('hero-total-mad').textContent = `${totalMad.toLocaleString()} MAD`;
+      document.getElementById('hero-total-donors').textContent = donors.length;
+      document.getElementById('hero-progress-pct').textContent = `${pct}%`;
+      document.getElementById('hero-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('stat-money-mad').textContent = `${financialMad.toLocaleString()} MAD`;
+      document.getElementById('stat-clothes-qty').textContent = clothesQty;
+      document.getElementById('stat-food-qty').textContent = foodQty;
+      document.getElementById('stat-medical-qty').textContent = medicalQty;
+
+      // 2. Auth Header & Lock State
+      const lockedView = document.getElementById('podium-locked-view');
+      const unlockedView = document.getElementById('podium-unlocked-view');
+      const headerOut = document.getElementById('header-logged-out');
+      const headerIn = document.getElementById('header-logged-in');
+      const navLock = document.getElementById('nav-lock-icon');
+
+      if (!session) {
+        lockedView.classList.remove('hidden');
+        unlockedView.classList.add('hidden');
+        headerOut.classList.remove('hidden');
+        headerIn.classList.add('hidden');
+        navLock.setAttribute('data-lucide', 'lock');
+        lucide.createIcons();
+        return;
+      }
+
+      lockedView.classList.add('hidden');
+      unlockedView.classList.remove('hidden');
+      headerOut.classList.add('hidden');
+      headerIn.classList.remove('hidden');
+      headerIn.classList.add('flex');
+      navLock.setAttribute('data-lucide', 'unlock');
+
+      document.getElementById('header-session-name').textContent = session.isOwner ? 'Owner: sharky' : `@${session.username}`;
+
+      // 3. Owner vs Donor Toolbars
+      const ownerToolbar = document.getElementById('owner-toolbar');
+      const ownerTableCol = document.getElementById('owner-table-col');
+      const donorBoostCard = document.getElementById('donor-boost-card');
+      const donorRankPill = document.getElementById('donor-rank-pill');
+
+      if (session.isOwner) {
+        ownerToolbar.classList.remove('hidden');
+        ownerTableCol.classList.remove('hidden');
+        donorBoostCard.classList.add('hidden');
+        donorRankPill.classList.add('hidden');
+        renderPendingRequests(pending);
+      } else {
+        ownerToolbar.classList.add('hidden');
+        ownerTableCol.classList.add('hidden');
+        donorBoostCard.classList.remove('hidden');
+        const rankIdx = donors.findIndex(d => d.username === session.username);
+        if (rankIdx !== -1) {
+          donorRankPill.classList.remove('hidden');
+          document.getElementById('donor-rank-summary').textContent = `Rank #${rankIdx + 1} • ${donors[rankIdx].madValue.toLocaleString()} MAD`;
+        }
+      }
+
+      // 4. Render 3D Podium
+      renderPodium(donors);
+
+      // 5. Render Leaderboard Table
+      renderLeaderboard(donors, session);
+
+      lucide.createIcons();
+    }
+
+    function renderPendingRequests(pending) {
+      const badge = document.getElementById('pending-requests-badge');
+      const list = document.getElementById('pending-requests-list');
+      badge.textContent = `${pending.length} Pending`;
+
+      if (pending.length === 0) {
+        list.innerHTML = `<p class="text-xs text-emerald-200/70 italic py-2">No pending contribution requests right now.</p>`;
+        return;
+      }
+
+      list.innerHTML = pending.map(req => `
+        <div class="bg-emeraldDeep-900/90 border border-white/10 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-sm text-white">${req.fullName}</span>
+              <span class="text-xs text-amber-300 font-mono">(@${req.username} • ${req.code})</span>
+              ${req.isBoost ? '<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-bold uppercase">Boost</span>' : ''}
+            </div>
+            <p class="text-xs text-emerald-200">
+              ${req.role} • <strong>${req.type}</strong> (${req.qty}) — <span class="text-amber-400 font-bold">${req.madValue.toLocaleString()} MAD</span>
+            </p>
+            <p class="text-[11px] text-emerald-200/60">Email: ${req.email}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="approveRequest('${req.id}')"
+              class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emeraldDeep-950 font-extrabold text-xs flex items-center gap-1 transition-colors">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              <span>Accept</span>
+            </button>
+            <button type="button" onclick="refuseRequest('${req.id}')"
+              class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs flex items-center gap-1 transition-colors">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              <span>Refuse</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPodium(donors) {
+      const stage = document.getElementById('podium-stage');
+      const top3 = [
+        { rank: 2, donor: donors[1] || null, height: 'h-36', blockClass: 'podium-block-2 text-charcoal', order: 'order-2 md:order-1' },
+        { rank: 1, donor: donors[0] || null, height: 'h-48', blockClass: 'podium-block-1 text-white', order: 'order-1 md:order-2' },
+        { rank: 3, donor: donors[2] || null, height: 'h-28', blockClass: 'podium-block-3 text-white', order: 'order-3 md:order-3' }
+      ];
+
+      stage.innerHTML = top3.map(slot => {
+        const d = slot.donor;
+        return `
+          <div class="flex flex-col items-center text-center ${slot.order}">
+            <div class="mb-3 space-y-1">
+              ${slot.rank === 1 ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-goldWarm-600 text-[11px] font-extrabold uppercase"><i data-lucide="crown" class="w-3 h-3"></i> 1st Place</span>' : ''}
+              <p class="font-serif font-extrabold text-lg text-charcoal">${d ? d.fullName : 'Open Spot'}</p>
+              <p class="text-xs text-stone-500 font-medium">${d ? d.role : 'Awaiting Donor'}</p>
+              <p class="text-sm font-extrabold text-emeraldDeep-800">${d ? d.madValue.toLocaleString() + ' MAD' : '0 MAD'}</p>
+            </div>
+            <div class="w-full ${slot.height} ${slot.blockClass} rounded-t-3xl flex flex-col items-center justify-center p-4">
+              <span class="font-serif font-extrabold text-3xl sm:text-4xl">#${slot.rank}</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider opacity-90 mt-1">Delegation Spot</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLeaderboard(donors, session) {
+      const tbody = document.getElementById('leaderboard-tbody');
+      document.getElementById('leaderboard-count').textContent = `${donors.length} Approved Donor${donors.length === 1 ? '' : 's'}`;
+
+      if (donors.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-10 px-5 text-center text-stone-500 text-sm">
+              No approved contributions yet. Once requests sent to <strong>sharkybradford@gmail.com</strong> are accepted, they will appear here!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = donors.map((d, idx) => {
+        const rank = idx + 1;
+        const badge = rank <= 3
+          ? `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-100 text-goldWarm-600 font-extrabold text-xs">#${rank}</span>`
+          : `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-cream-100 text-stone-600 font-bold text-xs">#${rank}</span>`;
+
+        const summary = (d.contributions || []).map(c => `${c.type} (${c.qty})`).join(', ');
+
+        return `
+          <tr class="hover:bg-cream-50/70 transition-colors">
+            <td class="py-4 px-5">${badge}</td>
+            <td class="py-4 px-5">
+              <p class="font-bold text-charcoal">${d.fullName}</p>
+              <p class="text-xs text-stone-500">${d.role} • <span class="font-mono">@${d.username}</span></p>
+            </td>
+            <td class="py-4 px-5 text-xs text-stone-600 font-medium">${summary}</td>
+            <td class="py-4 px-5 text-right font-extrabold text-emeraldDeep-800">${d.madValue.toLocaleString()} MAD</td>
+            ${session.isOwner ? `
+              <td class="py-4 px-5 text-right space-x-1.5 whitespace-nowrap">
+                <button type="button" onclick="openEditModal('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-goldWarm-600 font-bold text-xs">Edit</button>
+                <button type="button" onclick="removeDonor('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs">Remove</button>
+              </td>
+            ` : ''}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      handleUrlApprovalParams();
+      updateMadPreview();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
